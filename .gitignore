@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (tracked via DVC)
+data/raw/
+data/recomart.db
+
+# MLflow
+mlruns/
+
+# macOS
+.DS_Store
+
+# Logs
+logs/*.log
+
+# IDE
+.vscode/
+.idea/
+
+# DVC
+/tmp/recomart_dvc_remote/
