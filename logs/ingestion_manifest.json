@@ -1,0 +1,92 @@
+{
+  "pipeline": "RecoMart Ingestion",
+  "run_at": "2026-03-15T23:36:15.162471",
+  "sources": [
+    {
+      "source": "synthetic",
+      "type": "users",
+      "rows": 500,
+      "cols": 6,
+      "columns": [
+        "user_id",
+        "age",
+        "gender",
+        "city",
+        "signup_date",
+        "membership_tier"
+      ],
+      "checksum_sha256": "3ab98d53b09b340531e21b87a78d24ebb70115af6353c20c68e82298ff09d9b5",
+      "filepath": "data/raw/synthetic/users.csv",
+      "file_size_bytes": 19148,
+      "ingested_at": "2026-03-15T23:36:15.165827",
+      "status": "success"
+    },
+    {
+      "source": "synthetic",
+      "type": "products",
+      "rows": 200,
+      "cols": 6,
+      "columns": [
+        "product_id",
+        "name",
+        "category",
+        "price",
+        "avg_rating",
+        "stock"
+      ],
+      "checksum_sha256": "25f3759a88c187300390d1afaedeaa0705a7fdc1af8a1abf09a05a1f6793734d",
+      "filepath": "data/raw/synthetic/products.csv",
+      "file_size_bytes": 9076,
+      "ingested_at": "2026-03-15T23:36:15.168097",
+      "status": "success"
+    },
+    {
+      "source": "synthetic",
+      "type": "clickstream",
+      "rows": 5150,
+      "cols": 7,
+      "columns": [
+        "session_id",
+        "user_id",
+        "product_id",
+        "event_type",
+        "timestamp",
+        "duration_seconds",
+        "device"
+      ],
+      "checksum_sha256": "2abd04544edf85aad4fcc9ea3a4eba8549eb4cb2f546f197efea6799387ff29f",
+      "filepath": "data/raw/synthetic/clickstream.csv",
+      "file_size_bytes": 302514,
+      "ingested_at": "2026-03-15T23:36:15.175178",
+      "status": "success"
+    },
+    {
+      "source": "synthetic",
+      "type": "purchases",
+      "rows": 2000,
+      "cols": 9,
+      "columns": [
+        "purchase_id",
+        "user_id",
+        "product_id",
+        "quantity",
+        "unit_price",
+        "total_price",
+        "purchase_date",
+        "payment_method",
+        "rating"
+      ],
+      "checksum_sha256": "56853b711fe8e9928ff2d9c17d57e74dad6deaa72802808bbdf45c5162993955",
+      "filepath": "data/raw/synthetic/purchases.csv",
+      "file_size_bytes": 141080,
+      "ingested_at": "2026-03-15T23:36:15.180148",
+      "status": "success"
+    },
+    {
+      "source": "api",
+      "status": "error",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "ingested_at": "2026-03-15T23:36:31.210040"
+    }
+  ]
+}

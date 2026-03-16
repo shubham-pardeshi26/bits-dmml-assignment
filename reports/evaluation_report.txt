@@ -1,0 +1,37 @@
+RecoMart SVD Model — Evaluation Report
+==================================================
+
+Generated: 2026-03-15 23:38:41
+Model:     scipy SVD (n_factors=50)
+
+Dataset:
+  Total ratings:  1,982
+  Unique users:   488
+  Unique items:   200
+
+Cross-Validation (5-fold):
+  RMSE: 1.2723 ± 0.0173
+  MAE:  1.0139 ± 0.0146
+
+Test Set (80/20 split):
+  RMSE: 1.2771
+  MAE:  1.0264
+
+Ranking Metrics (evaluated on 100 users):
+
+  @K=5:
+    Precision@5: 0.0178
+    Recall@5:    0.0667
+    NDCG@5:      0.0474
+    Users evaluated: 45
+
+  @K=10:
+    Precision@10: 0.0133
+    Recall@10:    0.0852
+    NDCG@10:      0.0543
+    Users evaluated: 45
+
+Sample Recommendations (first 3 users):
+  U0078: ['P0046', 'P0166', 'P0085', 'P0059', 'P0119']
+  U0124: ['P0167', 'P0166', 'P0059', 'P0119', 'P0077']
+  U0165: ['P0166', 'P0059', 'P0119', 'P0142', 'P0077']

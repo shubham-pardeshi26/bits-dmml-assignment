@@ -130,15 +130,15 @@ def compute_cooccurrence_features(
     Compute product co-occurrence from clickstream sessions.
     Returns DataFrame with product_a, product_b, cooccurrence_count.
     """
-    # Use top_n most viewed products to keep the matrix manageable
+    # Use top_n most interacted products to keep the matrix manageable
     top_products = (
         clicks_df["product_id"].value_counts().head(top_n).index.tolist()
     )
     filtered = clicks_df[clicks_df["product_id"].isin(top_products)].copy()
 
-    # Group products viewed per session
+    # Group by user_id — products the same user has interacted with co-occur
     session_products = (
-        filtered.groupby("session_id")["product_id"]
+        filtered.groupby("user_id")["product_id"]
         .apply(list)
         .reset_index()
     )

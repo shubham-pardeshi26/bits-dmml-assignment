@@ -74,18 +74,13 @@ def evaluate_model(
     if k_values is None:
         k_values = [5, 10]
 
-    # Build ground-truth: items rated >= 3.5 are "relevant"
+    # Build ground-truth: test items rated >= 3.5 are "relevant"
     RELEVANCE_THRESHOLD = 3.5
     user_relevant = (
         test_data[test_data["rating"] >= RELEVANCE_THRESHOLD]
         .groupby("user_id")["product_id"]
         .apply(list)
         .to_dict()
-    )
-
-    # Items the user has already seen in test
-    user_test_items = (
-        test_data.groupby("user_id")["product_id"].apply(list).to_dict()
     )
 
     results = {k: {"precision": [], "recall": [], "ndcg": []} for k in k_values}
@@ -95,16 +90,9 @@ def evaluate_model(
         if not relevant:
             continue
 
-        # Generate predictions for all unseen items
-        seen_items = set(user_test_items.get(user_id, []))
-        candidates = [iid for iid in all_item_ids if iid not in seen_items]
-
-        if not candidates:
-            continue
-
-        # Predict and sort
+        # Rank ALL items by predicted score; relevant test items should surface at top
         preds = []
-        for iid in candidates:
+        for iid in all_item_ids:
             try:
                 pred = model.predict(str(user_id), str(iid))
                 preds.append((iid, pred.est))

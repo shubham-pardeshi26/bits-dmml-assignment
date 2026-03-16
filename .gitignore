@@ -1,4 +1,4 @@
-# Python
+# ── Python ────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *.pyo
@@ -8,31 +8,46 @@ __pycache__/
 dist/
 build/
 
-# Virtual environment
+# ── Virtual environment ───────────────────────────────────
 .venv/
 venv/
 env/
 
-# Jupyter
+# ── Jupyter ───────────────────────────────────────────────
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
-# Data (tracked via DVC)
+# ── Data (raw + processed — tracked via DVC or regeneratable)
 data/raw/
+data/processed/
+data/features/*.parquet
 data/recomart.db
 
-# MLflow
+# ── Models (tracked via DVC) ──────────────────────────────
+models/
+
+# ── MLflow ────────────────────────────────────────────────
 mlruns/
+mlflow.db
 
-# macOS
-.DS_Store
+# ── Feature store snapshots (tracked via DVC) ─────────────
+# store/ holds large versioned parquets — DVC-tracked, not git.
+# registry.json is small metadata — kept in git.
+feature_store/store/
 
-# Logs
+# ── Generated reports / figures ───────────────────────────
+reports/eda_figures/
+
+# ── Logs (runtime output) ─────────────────────────────────
 logs/*.log
 
-# IDE
+# ── macOS ─────────────────────────────────────────────────
+.DS_Store
+
+# ── IDE ───────────────────────────────────────────────────
 .vscode/
 .idea/
 
-# DVC
+# ── Tool-specific ─────────────────────────────────────────
+.claude/
 /tmp/recomart_dvc_remote/

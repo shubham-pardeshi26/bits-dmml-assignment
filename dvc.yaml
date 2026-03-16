@@ -1,0 +1,59 @@
+stages:
+  ingest:
+    cmd: python ingestion/ingest.py
+    deps:
+      - ingestion/ingest.py
+      - ingestion/generate_data.py
+      - ingestion/ingest_csv.py
+      - ingestion/ingest_api.py
+    outs:
+      - data/raw/synthetic/users.csv
+      - data/raw/synthetic/products.csv
+      - data/raw/synthetic/clickstream.csv
+      - data/raw/synthetic/purchases.csv
+
+  prepare:
+    cmd: python preparation/prepare.py
+    deps:
+      - preparation/prepare.py
+      - preparation/cleaner.py
+      - preparation/encoder.py
+      - preparation/normalizer.py
+      - data/raw/synthetic/clickstream.csv
+      - data/raw/synthetic/purchases.csv
+      - data/raw/synthetic/products.csv
+      - data/raw/synthetic/users.csv
+    outs:
+      - data/processed/clickstream.parquet
+      - data/processed/purchases.parquet
+      - data/processed/products.parquet
+      - data/processed/users.parquet
+
+  features:
+    cmd: python features/run_features.py
+    deps:
+      - features/run_features.py
+      - features/engineer.py
+      - features/feature_store.py
+      - features/db_writer.py
+      - data/processed/clickstream.parquet
+      - data/processed/purchases.parquet
+      - data/processed/products.parquet
+    outs:
+      - data/features/user_features.parquet
+      - data/features/item_features.parquet
+      - data/features/interaction_matrix.parquet
+      - data/recomart.db
+
+  train:
+    cmd: python training/train.py
+    deps:
+      - training/train.py
+      - training/evaluate.py
+      - data/features/user_features.parquet
+      - data/features/interaction_matrix.parquet
+    outs:
+      - models/svd_model.pkl
+    metrics:
+      - reports/evaluation_report.txt:
+          cache: false

@@ -1,0 +1,78 @@
+{
+  "run_at": "2026-03-15T23:38:14.242921",
+  "results": [
+    {
+      "name": "users",
+      "rows": 500,
+      "passed": true,
+      "violation_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": [],
+      "stats": {
+        "total_nulls": 0,
+        "duplicate_rows": 0,
+        "numeric_columns": [
+          "age"
+        ]
+      }
+    },
+    {
+      "name": "products",
+      "rows": 200,
+      "passed": true,
+      "violation_count": 0,
+      "warning_count": 0,
+      "violations": [],
+      "warnings": [],
+      "stats": {
+        "total_nulls": 0,
+        "duplicate_rows": 0,
+        "numeric_columns": [
+          "price",
+          "avg_rating",
+          "stock"
+        ]
+      }
+    },
+    {
+      "name": "clickstream",
+      "rows": 5150,
+      "passed": true,
+      "violation_count": 0,
+      "warning_count": 1,
+      "violations": [],
+      "warnings": [
+        "DUPLICATES: 150 duplicate rows (2.91%)"
+      ],
+      "stats": {
+        "total_nulls": 257,
+        "duplicate_rows": 150,
+        "numeric_columns": [
+          "duration_seconds"
+        ]
+      }
+    },
+    {
+      "name": "purchases",
+      "rows": 2000,
+      "passed": false,
+      "violation_count": 1,
+      "warning_count": 0,
+      "violations": [
+        "RANGE: 'rating' has 19 value(s) above max=5.0"
+      ],
+      "warnings": [],
+      "stats": {
+        "total_nulls": 374,
+        "duplicate_rows": 0,
+        "numeric_columns": [
+          "quantity",
+          "unit_price",
+          "total_price",
+          "rating"
+        ]
+      }
+    }
+  ]
+}

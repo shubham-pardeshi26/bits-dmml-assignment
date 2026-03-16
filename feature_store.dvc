@@ -1,0 +1,6 @@
+outs:
+- md5: 8cd266854dd96d4a7602c3d419ed0421.dir
+  size: 231564
+  nfiles: 25
+  hash: md5
+  path: feature_store

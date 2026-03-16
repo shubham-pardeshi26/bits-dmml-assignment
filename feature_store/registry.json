@@ -1,0 +1,403 @@
+{
+  "feature_groups": {
+    "user_features": {
+      "entity": "user_id",
+      "features": [
+        "user_id",
+        "click_count",
+        "avg_session_duration",
+        "unique_products_viewed",
+        "preferred_device",
+        "purchase_count",
+        "purchase_to_click_ratio",
+        "days_since_last_click",
+        "activity_tier"
+      ],
+      "description": "User-level activity and engagement features",
+      "registered_at": "2026-03-15T23:27:48.264025",
+      "versions": [
+        {
+          "version": 1,
+          "pushed_at": "2026-03-15T23:27:48.267427",
+          "row_count": 500,
+          "parquet_path": "feature_store/store/v1/user_features.parquet",
+          "schema": {
+            "user_id": "object",
+            "click_count": "int64",
+            "avg_session_duration": "float64",
+            "unique_products_viewed": "int64",
+            "preferred_device": "object",
+            "purchase_count": "int64",
+            "purchase_to_click_ratio": "float64",
+            "days_since_last_click": "int64",
+            "activity_tier": "object"
+          }
+        },
+        {
+          "version": 2,
+          "pushed_at": "2026-03-15T23:27:48.272472",
+          "row_count": 500,
+          "parquet_path": "feature_store/store/v2/user_features.parquet",
+          "schema": {
+            "user_id": "object",
+            "click_count": "int64",
+            "avg_session_duration": "float64",
+            "unique_products_viewed": "int64",
+            "preferred_device": "object",
+            "purchase_count": "int64",
+            "purchase_to_click_ratio": "float64",
+            "days_since_last_click": "int64",
+            "activity_tier": "object"
+          }
+        },
+        {
+          "version": 3,
+          "pushed_at": "2026-03-15T23:28:28.182703",
+          "row_count": 500,
+          "parquet_path": "feature_store/store/v3/user_features.parquet",
+          "schema": {
+            "user_id": "object",
+            "click_count": "int64",
+            "avg_session_duration": "float64",
+            "unique_products_viewed": "int64",
+            "preferred_device": "object",
+            "purchase_count": "int64",
+            "purchase_to_click_ratio": "float64",
+            "days_since_last_click": "int64",
+            "activity_tier": "object"
+          }
+        },
+        {
+          "version": 4,
+          "pushed_at": "2026-03-15T23:28:28.188976",
+          "row_count": 500,
+          "parquet_path": "feature_store/store/v4/user_features.parquet",
+          "schema": {
+            "user_id": "object",
+            "click_count": "int64",
+            "avg_session_duration": "float64",
+            "unique_products_viewed": "int64",
+            "preferred_device": "object",
+            "purchase_count": "int64",
+            "purchase_to_click_ratio": "float64",
+            "days_since_last_click": "int64",
+            "activity_tier": "object"
+          }
+        },
+        {
+          "version": 5,
+          "pushed_at": "2026-03-15T23:36:32.847793",
+          "row_count": 500,
+          "parquet_path": "feature_store/store/v5/user_features.parquet",
+          "schema": {
+            "user_id": "object",
+            "click_count": "int64",
+            "avg_session_duration": "float64",
+            "unique_products_viewed": "int64",
+            "preferred_device": "object",
+            "purchase_count": "int64",
+            "purchase_to_click_ratio": "float64",
+            "days_since_last_click": "int64",
+            "activity_tier": "object"
+          }
+        },
+        {
+          "version": 6,
+          "pushed_at": "2026-03-15T23:36:32.853612",
+          "row_count": 500,
+          "parquet_path": "feature_store/store/v6/user_features.parquet",
+          "schema": {
+            "user_id": "object",
+            "click_count": "int64",
+            "avg_session_duration": "float64",
+            "unique_products_viewed": "int64",
+            "preferred_device": "object",
+            "purchase_count": "int64",
+            "purchase_to_click_ratio": "float64",
+            "days_since_last_click": "int64",
+            "activity_tier": "object"
+          }
+        },
+        {
+          "version": 7,
+          "pushed_at": "2026-03-15T23:38:15.880639",
+          "row_count": 500,
+          "parquet_path": "feature_store/store/v7/user_features.parquet",
+          "schema": {
+            "user_id": "object",
+            "click_count": "int64",
+            "avg_session_duration": "float64",
+            "unique_products_viewed": "int64",
+            "preferred_device": "object",
+            "purchase_count": "int64",
+            "purchase_to_click_ratio": "float64",
+            "days_since_last_click": "int64",
+            "activity_tier": "object"
+          }
+        },
+        {
+          "version": 8,
+          "pushed_at": "2026-03-15T23:38:15.888173",
+          "row_count": 500,
+          "parquet_path": "feature_store/store/v8/user_features.parquet",
+          "schema": {
+            "user_id": "object",
+            "click_count": "int64",
+            "avg_session_duration": "float64",
+            "unique_products_viewed": "int64",
+            "preferred_device": "object",
+            "purchase_count": "int64",
+            "purchase_to_click_ratio": "float64",
+            "days_since_last_click": "int64",
+            "activity_tier": "object"
+          }
+        }
+      ]
+    },
+    "item_features": {
+      "entity": "product_id",
+      "features": [
+        "product_id",
+        "view_count",
+        "purchase_count",
+        "avg_rating",
+        "rating_count",
+        "revenue_generated",
+        "conversion_rate",
+        "popularity_score"
+      ],
+      "description": "Item-level popularity, conversion, and revenue features",
+      "registered_at": "2026-03-15T23:27:48.264305",
+      "versions": [
+        {
+          "version": 1,
+          "pushed_at": "2026-03-15T23:27:48.269153",
+          "row_count": 200,
+          "parquet_path": "feature_store/store/v1/item_features.parquet",
+          "schema": {
+            "product_id": "object",
+            "view_count": "int64",
+            "purchase_count": "int64",
+            "avg_rating": "float64",
+            "rating_count": "int64",
+            "revenue_generated": "float64",
+            "conversion_rate": "float64",
+            "popularity_score": "float64"
+          }
+        },
+        {
+          "version": 2,
+          "pushed_at": "2026-03-15T23:27:48.274583",
+          "row_count": 200,
+          "parquet_path": "feature_store/store/v2/item_features.parquet",
+          "schema": {
+            "product_id": "object",
+            "view_count": "int64",
+            "purchase_count": "int64",
+            "avg_rating": "float64",
+            "rating_count": "int64",
+            "revenue_generated": "float64",
+            "conversion_rate": "float64",
+            "popularity_score": "float64"
+          }
+        },
+        {
+          "version": 3,
+          "pushed_at": "2026-03-15T23:28:28.184302",
+          "row_count": 200,
+          "parquet_path": "feature_store/store/v3/item_features.parquet",
+          "schema": {
+            "product_id": "object",
+            "view_count": "int64",
+            "purchase_count": "int64",
+            "avg_rating": "float64",
+            "rating_count": "int64",
+            "revenue_generated": "float64",
+            "conversion_rate": "float64",
+            "popularity_score": "float64"
+          }
+        },
+        {
+          "version": 4,
+          "pushed_at": "2026-03-15T23:28:28.190762",
+          "row_count": 200,
+          "parquet_path": "feature_store/store/v4/item_features.parquet",
+          "schema": {
+            "product_id": "object",
+            "view_count": "int64",
+            "purchase_count": "int64",
+            "avg_rating": "float64",
+            "rating_count": "int64",
+            "revenue_generated": "float64",
+            "conversion_rate": "float64",
+            "popularity_score": "float64"
+          }
+        },
+        {
+          "version": 5,
+          "pushed_at": "2026-03-15T23:36:32.849381",
+          "row_count": 200,
+          "parquet_path": "feature_store/store/v5/item_features.parquet",
+          "schema": {
+            "product_id": "object",
+            "view_count": "int64",
+            "purchase_count": "int64",
+            "avg_rating": "float64",
+            "rating_count": "int64",
+            "revenue_generated": "float64",
+            "conversion_rate": "float64",
+            "popularity_score": "float64"
+          }
+        },
+        {
+          "version": 6,
+          "pushed_at": "2026-03-15T23:36:32.855377",
+          "row_count": 200,
+          "parquet_path": "feature_store/store/v6/item_features.parquet",
+          "schema": {
+            "product_id": "object",
+            "view_count": "int64",
+            "purchase_count": "int64",
+            "avg_rating": "float64",
+            "rating_count": "int64",
+            "revenue_generated": "float64",
+            "conversion_rate": "float64",
+            "popularity_score": "float64"
+          }
+        },
+        {
+          "version": 7,
+          "pushed_at": "2026-03-15T23:38:15.882647",
+          "row_count": 200,
+          "parquet_path": "feature_store/store/v7/item_features.parquet",
+          "schema": {
+            "product_id": "object",
+            "view_count": "int64",
+            "purchase_count": "int64",
+            "avg_rating": "float64",
+            "rating_count": "int64",
+            "revenue_generated": "float64",
+            "conversion_rate": "float64",
+            "popularity_score": "float64"
+          }
+        },
+        {
+          "version": 8,
+          "pushed_at": "2026-03-15T23:38:15.890412",
+          "row_count": 200,
+          "parquet_path": "feature_store/store/v8/item_features.parquet",
+          "schema": {
+            "product_id": "object",
+            "view_count": "int64",
+            "purchase_count": "int64",
+            "avg_rating": "float64",
+            "rating_count": "int64",
+            "revenue_generated": "float64",
+            "conversion_rate": "float64",
+            "popularity_score": "float64"
+          }
+        }
+      ]
+    },
+    "cooccurrence_features": {
+      "entity": "product_pair",
+      "features": [
+        "product_a",
+        "product_b",
+        "cooccurrence_count"
+      ],
+      "description": "Product co-occurrence counts from session data",
+      "registered_at": "2026-03-15T23:27:48.264643",
+      "versions": [
+        {
+          "version": 1,
+          "pushed_at": "2026-03-15T23:27:48.270152",
+          "row_count": 0,
+          "parquet_path": "feature_store/store/v1/cooccurrence_features.parquet",
+          "schema": {
+            "product_a": "object",
+            "product_b": "object",
+            "cooccurrence_count": "object"
+          }
+        },
+        {
+          "version": 2,
+          "pushed_at": "2026-03-15T23:27:48.275707",
+          "row_count": 0,
+          "parquet_path": "feature_store/store/v2/cooccurrence_features.parquet",
+          "schema": {
+            "product_a": "object",
+            "product_b": "object",
+            "cooccurrence_count": "object"
+          }
+        },
+        {
+          "version": 3,
+          "pushed_at": "2026-03-15T23:28:28.186065",
+          "row_count": 1044,
+          "parquet_path": "feature_store/store/v3/cooccurrence_features.parquet",
+          "schema": {
+            "product_a": "object",
+            "product_b": "object",
+            "cooccurrence_count": "int64"
+          }
+        },
+        {
+          "version": 4,
+          "pushed_at": "2026-03-15T23:28:28.192293",
+          "row_count": 1044,
+          "parquet_path": "feature_store/store/v4/cooccurrence_features.parquet",
+          "schema": {
+            "product_a": "object",
+            "product_b": "object",
+            "cooccurrence_count": "int64"
+          }
+        },
+        {
+          "version": 5,
+          "pushed_at": "2026-03-15T23:36:32.851012",
+          "row_count": 1044,
+          "parquet_path": "feature_store/store/v5/cooccurrence_features.parquet",
+          "schema": {
+            "product_a": "object",
+            "product_b": "object",
+            "cooccurrence_count": "int64"
+          }
+        },
+        {
+          "version": 6,
+          "pushed_at": "2026-03-15T23:36:32.856974",
+          "row_count": 1044,
+          "parquet_path": "feature_store/store/v6/cooccurrence_features.parquet",
+          "schema": {
+            "product_a": "object",
+            "product_b": "object",
+            "cooccurrence_count": "int64"
+          }
+        },
+        {
+          "version": 7,
+          "pushed_at": "2026-03-15T23:38:15.885145",
+          "row_count": 1044,
+          "parquet_path": "feature_store/store/v7/cooccurrence_features.parquet",
+          "schema": {
+            "product_a": "object",
+            "product_b": "object",
+            "cooccurrence_count": "int64"
+          }
+        },
+        {
+          "version": 8,
+          "pushed_at": "2026-03-15T23:38:15.892197",
+          "row_count": 1044,
+          "parquet_path": "feature_store/store/v8/cooccurrence_features.parquet",
+          "schema": {
+            "product_a": "object",
+            "product_b": "object",
+            "cooccurrence_count": "int64"
+          }
+        }
+      ]
+    }
+  }
+}

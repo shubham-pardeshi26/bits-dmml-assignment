@@ -1,0 +1,386 @@
+[
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/clickstream.csv"
+    ],
+    "outputs": [
+      "data/processed/clickstream.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 5150,
+    "rows_after": 4751,
+    "recorded_at": "2026-03-15T23:27:34.294186"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/purchases.csv"
+    ],
+    "outputs": [
+      "data/processed/purchases.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 2000,
+    "rows_after": 2000,
+    "recorded_at": "2026-03-15T23:27:34.294391"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/products.csv"
+    ],
+    "outputs": [
+      "data/processed/products.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 200,
+    "rows_after": 200,
+    "recorded_at": "2026-03-15T23:27:34.294754"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/users.csv"
+    ],
+    "outputs": [
+      "data/processed/users.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 500,
+    "rows_after": 500,
+    "recorded_at": "2026-03-15T23:27:34.295031"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "user_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/user_features.parquet",
+    "version": 2,
+    "row_count": 500,
+    "recorded_at": "2026-03-15T23:27:48.278014"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "item_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/item_features.parquet",
+    "version": 2,
+    "row_count": 200,
+    "recorded_at": "2026-03-15T23:27:48.278194"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "cooccurrence_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/cooccurrence_features.parquet",
+    "version": 2,
+    "row_count": 0,
+    "recorded_at": "2026-03-15T23:27:48.278520"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "user_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/user_features.parquet",
+    "version": 2,
+    "row_count": 500,
+    "recorded_at": "2026-03-15T23:28:28.194230"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "item_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/item_features.parquet",
+    "version": 2,
+    "row_count": 200,
+    "recorded_at": "2026-03-15T23:28:28.194449"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "cooccurrence_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/cooccurrence_features.parquet",
+    "version": 2,
+    "row_count": 1044,
+    "recorded_at": "2026-03-15T23:28:28.194752"
+  },
+  {
+    "event": "training",
+    "model_type": "scipy_SVD",
+    "feature_version": 2,
+    "train_rows": 1586,
+    "metrics": {
+      "cv_rmse": 1.272346937139503,
+      "test_rmse": 1.2771126981037586,
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0,
+      "ndcg_at_5": 0.0,
+      "precision_at_10": 0.0,
+      "recall_at_10": 0.0,
+      "ndcg_at_10": 0.0
+    },
+    "model_path": "models/svd_model.pkl",
+    "recorded_at": "2026-03-15T23:28:47.105346"
+  },
+  {
+    "event": "training",
+    "model_type": "scipy_SVD",
+    "feature_version": 2,
+    "train_rows": 1586,
+    "metrics": {
+      "cv_rmse": 1.272346937139503,
+      "test_rmse": 1.2771126981037586,
+      "precision_at_5": 0.0178,
+      "recall_at_5": 0.0667,
+      "ndcg_at_5": 0.0474,
+      "precision_at_10": 0.0133,
+      "recall_at_10": 0.0852,
+      "ndcg_at_10": 0.0543
+    },
+    "model_path": "models/svd_model.pkl",
+    "recorded_at": "2026-03-15T23:29:46.523539"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/clickstream.csv"
+    ],
+    "outputs": [
+      "data/processed/clickstream.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 5150,
+    "rows_after": 4751,
+    "recorded_at": "2026-03-15T23:36:32.634052"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/purchases.csv"
+    ],
+    "outputs": [
+      "data/processed/purchases.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 2000,
+    "rows_after": 2000,
+    "recorded_at": "2026-03-15T23:36:32.634488"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/products.csv"
+    ],
+    "outputs": [
+      "data/processed/products.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 200,
+    "rows_after": 200,
+    "recorded_at": "2026-03-15T23:36:32.634924"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/users.csv"
+    ],
+    "outputs": [
+      "data/processed/users.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 500,
+    "rows_after": 500,
+    "recorded_at": "2026-03-15T23:36:32.635324"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "user_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/user_features.parquet",
+    "version": 2,
+    "row_count": 500,
+    "recorded_at": "2026-03-15T23:36:32.858200"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "item_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/item_features.parquet",
+    "version": 2,
+    "row_count": 200,
+    "recorded_at": "2026-03-15T23:36:32.858486"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "cooccurrence_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/cooccurrence_features.parquet",
+    "version": 2,
+    "row_count": 1044,
+    "recorded_at": "2026-03-15T23:36:32.858904"
+  },
+  {
+    "event": "training",
+    "model_type": "scipy_SVD",
+    "feature_version": 2,
+    "train_rows": 1586,
+    "metrics": {
+      "cv_rmse": 1.272346937139503,
+      "test_rmse": 1.2771126981037586,
+      "precision_at_5": 0.0178,
+      "recall_at_5": 0.0667,
+      "ndcg_at_5": 0.0474,
+      "precision_at_10": 0.0133,
+      "recall_at_10": 0.0852,
+      "ndcg_at_10": 0.0543
+    },
+    "model_path": "models/svd_model.pkl",
+    "recorded_at": "2026-03-15T23:36:34.929289"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/clickstream.csv"
+    ],
+    "outputs": [
+      "data/processed/clickstream.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 5150,
+    "rows_after": 4751,
+    "recorded_at": "2026-03-15T23:38:15.657411"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/purchases.csv"
+    ],
+    "outputs": [
+      "data/processed/purchases.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 2000,
+    "rows_after": 2000,
+    "recorded_at": "2026-03-15T23:38:15.657978"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/products.csv"
+    ],
+    "outputs": [
+      "data/processed/products.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 200,
+    "rows_after": 200,
+    "recorded_at": "2026-03-15T23:38:15.658509"
+  },
+  {
+    "event": "transformation",
+    "stage": "preparation",
+    "inputs": [
+      "data/raw/synthetic/users.csv"
+    ],
+    "outputs": [
+      "data/processed/users.parquet"
+    ],
+    "operation": "clean+encode+normalize",
+    "rows_before": 500,
+    "rows_after": 500,
+    "recorded_at": "2026-03-15T23:38:15.658984"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "user_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/user_features.parquet",
+    "version": 2,
+    "row_count": 500,
+    "recorded_at": "2026-03-15T23:38:15.893676"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "item_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/item_features.parquet",
+    "version": 2,
+    "row_count": 200,
+    "recorded_at": "2026-03-15T23:38:15.894049"
+  },
+  {
+    "event": "feature_computation",
+    "feature_group": "cooccurrence_features",
+    "input_files": [
+      "data/processed/clickstream.parquet",
+      "data/processed/purchases.parquet"
+    ],
+    "output_path": "data/features/cooccurrence_features.parquet",
+    "version": 2,
+    "row_count": 1044,
+    "recorded_at": "2026-03-15T23:38:15.894641"
+  },
+  {
+    "event": "training",
+    "model_type": "scipy_SVD",
+    "feature_version": 2,
+    "train_rows": 1586,
+    "metrics": {
+      "cv_rmse": 1.2723469371395033,
+      "test_rmse": 1.2771126981037586,
+      "precision_at_5": 0.0178,
+      "recall_at_5": 0.0667,
+      "ndcg_at_5": 0.0474,
+      "precision_at_10": 0.0133,
+      "recall_at_10": 0.0852,
+      "ndcg_at_10": 0.0543
+    },
+    "model_path": "models/svd_model.pkl",
+    "recorded_at": "2026-03-15T23:38:41.169266"
+  }
+]

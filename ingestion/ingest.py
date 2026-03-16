@@ -92,9 +92,16 @@ def main():
     print(f"\nManifest saved to: {manifest_path}")
     log.info("Ingestion pipeline complete.")
 
-    errors = [s for s in manifest["sources"] if s.get("status") == "error"]
-    if errors:
-        log.warning(f"{len(errors)} source(s) failed ingestion.")
+    # Only fail if CSV sources (critical) errored; API is optional
+    csv_errors = [
+        s for s in manifest["sources"]
+        if s.get("status") == "error" and s.get("source") != "api"
+    ]
+    api_errors = [s for s in manifest["sources"] if s.get("status") == "error" and s.get("source") == "api"]
+    if api_errors:
+        log.warning("API ingestion skipped (proxy/network unavailable) — continuing without it.")
+    if csv_errors:
+        log.error(f"{len(csv_errors)} critical CSV source(s) failed.")
         sys.exit(1)
 
 

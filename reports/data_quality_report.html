@@ -1,0 +1,51 @@
+<html><head><meta charset='utf-8'><title>RecoMart Data Quality Report</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+      h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+      h2 { color: #2980b9; margin-top: 30px; }
+      h3 { color: #7f8c8d; }
+      table { border-collapse: collapse; width: 100%; margin-bottom: 20px; background: white; }
+      th { background: #3498db; color: white; padding: 8px 12px; text-align: left; }
+      td { padding: 6px 12px; border-bottom: 1px solid #dee2e6; }
+      tr:nth-child(even) { background: #f2f2f2; }
+      .badge-ok { background: #27ae60; color: white; padding: 2px 8px; border-radius: 12px; }
+      .badge-warn { background: #e67e22; color: white; padding: 2px 8px; border-radius: 12px; }
+      .badge-error { background: #e74c3c; color: white; padding: 2px 8px; border-radius: 12px; }
+      .section { background: white; padding: 15px; margin-bottom: 20px;
+                 border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+      .stat { display: inline-block; background: #ecf0f1; padding: 6px 12px;
+              border-radius: 6px; margin: 4px; font-size: 0.9em; }
+    </style>
+    </head><body><h1>RecoMart — Data Quality Report</h1><p>Generated: <strong>2026-03-15 23:38:14</strong></p><div class='section'><h2>users</h2>
+        <div>
+          <span class='stat'>Rows: <strong>500</strong></span>
+          <span class='stat'>Cols: <strong>6</strong></span>
+          <span class='stat'>Duplicates: <strong>0
+            (0.0%)</strong></span>
+          <span class='stat'>Memory: <strong>0.135 MB</strong></span>
+        </div>
+        <h3>Null Value Summary</h3><table><tr><th>Column</th><th>Dtype</th><th>Null Count</th><th>Null %</th><th>Status</th></tr><tr><td>user_id</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>age</td><td>int64</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>gender</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>city</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>signup_date</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>membership_tier</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr></table><h3>Numeric Column Statistics</h3><table><tr><th>Column</th><th>Mean</th><th>Median</th><th>Std</th><th>Min</th><th>Max</th></tr><tr><td>age</td><td>41.564</td><td>43.0</td><td>13.2392</td><td>18.0</td><td>65.0</td></tr></table></div><div class='section'><h2>products</h2>
+        <div>
+          <span class='stat'>Rows: <strong>200</strong></span>
+          <span class='stat'>Cols: <strong>6</strong></span>
+          <span class='stat'>Duplicates: <strong>0
+            (0.0%)</strong></span>
+          <span class='stat'>Memory: <strong>0.038 MB</strong></span>
+        </div>
+        <h3>Null Value Summary</h3><table><tr><th>Column</th><th>Dtype</th><th>Null Count</th><th>Null %</th><th>Status</th></tr><tr><td>product_id</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>name</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>category</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>price</td><td>float64</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>avg_rating</td><td>float64</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>stock</td><td>int64</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr></table><h3>Numeric Column Statistics</h3><table><tr><th>Column</th><th>Mean</th><th>Median</th><th>Std</th><th>Min</th><th>Max</th></tr><tr><td>price</td><td>2526.0403</td><td>2372.56</td><td>1460.6072</td><td>81.6</td><td>4988.63</td></tr><tr><td>avg_rating</td><td>3.0125</td><td>3.01</td><td>1.1706</td><td>1.04</td><td>4.99</td></tr><tr><td>stock</td><td>262.46</td><td>275.5</td><td>142.0087</td><td>2.0</td><td>497.0</td></tr></table></div><div class='section'><h2>clickstream</h2>
+        <div>
+          <span class='stat'>Rows: <strong>5,150</strong></span>
+          <span class='stat'>Cols: <strong>7</strong></span>
+          <span class='stat'>Duplicates: <strong>150
+            (2.91%)</strong></span>
+          <span class='stat'>Memory: <strong>1.719 MB</strong></span>
+        </div>
+        <h3>Null Value Summary</h3><table><tr><th>Column</th><th>Dtype</th><th>Null Count</th><th>Null %</th><th>Status</th></tr><tr><td>session_id</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>user_id</td><td>object</td><td>257</td><td>4.99%</td><td><span class='badge-warn'>WARN</span></td></tr><tr><td>product_id</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>event_type</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>timestamp</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>duration_seconds</td><td>int64</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>device</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr></table><h3>Numeric Column Statistics</h3><table><tr><th>Column</th><th>Mean</th><th>Median</th><th>Std</th><th>Min</th><th>Max</th></tr><tr><td>duration_seconds</td><td>305.4887</td><td>312.0</td><td>172.8543</td><td>5.0</td><td>600.0</td></tr></table></div><div class='section'><h2>purchases</h2>
+        <div>
+          <span class='stat'>Rows: <strong>2,000</strong></span>
+          <span class='stat'>Cols: <strong>9</strong></span>
+          <span class='stat'>Duplicates: <strong>0
+            (0.0%)</strong></span>
+          <span class='stat'>Memory: <strong>0.613 MB</strong></span>
+        </div>
+        <h3>Null Value Summary</h3><table><tr><th>Column</th><th>Dtype</th><th>Null Count</th><th>Null %</th><th>Status</th></tr><tr><td>purchase_id</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>user_id</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>product_id</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>quantity</td><td>int64</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>unit_price</td><td>float64</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>total_price</td><td>float64</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>purchase_date</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>payment_method</td><td>object</td><td>0</td><td>0.0%</td><td><span class='badge-ok'>OK</span></td></tr><tr><td>rating</td><td>float64</td><td>374</td><td>18.7%</td><td><span class='badge-error'>HIGH</span></td></tr></table><h3>Numeric Column Statistics</h3><table><tr><th>Column</th><th>Mean</th><th>Median</th><th>Std</th><th>Min</th><th>Max</th></tr><tr><td>quantity</td><td>3.0245</td><td>3.0</td><td>1.4436</td><td>1.0</td><td>5.0</td></tr><tr><td>unit_price</td><td>2512.6031</td><td>2330.1</td><td>1468.3391</td><td>81.6</td><td>4988.63</td></tr><tr><td>total_price</td><td>7650.8063</td><td>5693.61</td><td>6253.8772</td><td>81.6</td><td>24930.0</td></tr><tr><td>rating</td><td>3.0918</td><td>3.0</td><td>1.3272</td><td>1.0</td><td>9.5</td></tr></table></div><div class='section'><h2>Validation Results</h2><table><tr><th>Dataset</th><th>Rows</th><th>Status</th><th>Violations</th><th>Warnings</th></tr><tr><td>users</td><td>500</td><td><span class='badge-ok'>PASS</span></td><td style='font-size:0.8em'>None</td><td style='font-size:0.8em'>None</td></tr><tr><td>products</td><td>200</td><td><span class='badge-ok'>PASS</span></td><td style='font-size:0.8em'>None</td><td style='font-size:0.8em'>None</td></tr><tr><td>clickstream</td><td>5,150</td><td><span class='badge-ok'>PASS</span></td><td style='font-size:0.8em'>None</td><td style='font-size:0.8em'>DUPLICATES: 150 duplicate rows (2.91%)</td></tr><tr><td>purchases</td><td>2,000</td><td><span class='badge-error'>FAIL</span></td><td style='font-size:0.8em'>RANGE: 'rating' has 19 value(s) above max=5.0</td><td style='font-size:0.8em'>None</td></tr></table></div></body></html>
